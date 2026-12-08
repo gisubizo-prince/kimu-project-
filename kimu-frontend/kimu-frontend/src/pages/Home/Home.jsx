@@ -2,6 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { contactApi, testimonialApi, taxiDriverApi } from '../../services/api';
 import kimuLogo from '../../assets/kimu-digital-logo.png';
+import practicalDrivingPhoto from '../../assets/lesson-photos/practical-driving.jpeg';
+import gpsNavigationPhoto from '../../assets/lesson-photos/gps-navigation.jpeg';
+import roadSignsPhoto from '../../assets/lesson-photos/road-signs.jpeg';
+import parkingCameraPhoto from '../../assets/lesson-photos/parking-camera.jpeg';
+import seatbeltSafetyPhoto from '../../assets/lesson-photos/seatbelt-safety.jpeg';
+import taxiServicePhoto from '../../assets/lesson-photos/taxi-service.jpeg';
+import vehicleInspectionPhoto from '../../assets/lesson-photos/vehicle-inspection.jpeg';
+import realWorldDrivingPhoto from '../../assets/lesson-photos/real-world-driving.jpeg';
 import eventAudiencePhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.26 (1).jpeg';
 import leadershipConversationPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.26.jpeg';
 import graduateAwardPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.28 (2).jpeg';
@@ -37,18 +45,26 @@ const slides = [
     width: 1600,
     height: 1066,
   },
+  {
+    label: 'MEET THE PEOPLE BEHIND MAITRISE',
+    title: ['A CONVERSATION', 'ABOUT BETTER ROADS.'],
+    text: "Meet a KIMU Transport representative during a media interview and learn about our work preparing responsible professional drivers.",
+    image: companyInterviewPhoto,
+    width: 1600,
+    height: 1066,
+  },
 ];
 const navTargets = ['home', 'about', 'maitrize', 'programme', 'drivers', 'testimonials', 'contact'];
 
 const modules = [
-  ['01', 'Practical Driving', 'Vehicle handling, steering, acceleration, braking and responsible driving.', eventAudiencePhoto, 'KIMU Transport'],
-  ['02', 'Google Maps & GPS', 'Search destinations, understand routes, share locations and navigate customers.', companyInterviewPhoto, 'KIMU Transport'],
-  ['03', 'Road Circulation', 'Road signs, markings, traffic rules, junctions, lane discipline and safe circulation.', roadSafetyPresentationPhoto, 'KIMU Transport'],
-  ['04', 'Professional Parking', 'Safe parking, reverse parking, parallel parking and accurate positioning.', graduateCohortPhoto, 'KIMU Transport'],
-  ['05', 'Road Safety', 'Hazard awareness, defensive habits, safe distances and responsible driving.', roadSafetyPresentationPhoto, 'KIMU Transport'],
-  ['06', 'Taxi Professionalism', 'Customer care, communication, punctuality and responsible service.', leadershipConversationPhoto, 'KIMU Transport'],
-  ['07', 'Vehicle Inspection', 'Basic checks, cleanliness, maintenance awareness and reporting problems.', companyLeadershipPhoto, 'KIMU Transport'],
-  ['08', 'Real-World Preparation', 'Build the confidence and habits expected in professional transport work.', graduateMilestonePhoto, 'KIMU Transport'],
+  ['01', 'Practical Driving', 'Learn steering, braking and vehicle control with an instructor beside the learner.', practicalDrivingPhoto, 'A driving instructor guiding a learner at the steering wheel.', 'https://www.pexels.com/photo/man-in-gray-long-sleeve-shirt-and-blue-denim-jeans-sitting-on-drivers-seat-9518024/'],
+  ['02', 'Google Maps & GPS', 'Read the navigation display, plan routes and keep attention on the road while travelling.', gpsNavigationPhoto, 'A car dashboard with a GPS navigation map displayed.', 'https://www.pexels.com/photo/dashboard-with-gps-navigator-inside-car-on-road-6044782/'],
+  ['03', 'Road Circulation', 'Recognize speed limits and pedestrian-crossing signs, then respond safely to road rules.', roadSignsPhoto, 'A 30 km/h speed-limit sign beside a pedestrian-crossing warning sign.', 'https://www.pexels.com/photo/red-and-white-road-sign-under-gloomy-sky-8799152/'],
+  ['04', 'Professional Parking', 'Use mirrors and a reversing camera to judge space and position a vehicle safely.', parkingCameraPhoto, 'A vehicle reversing-camera display with parking guide lines.', 'https://www.pexels.com/photo/black-interior-car-4062452/'],
+  ['05', 'Road Safety', 'Wear a seat belt correctly, leave safe distances and anticipate hazards before every trip.', seatbeltSafetyPhoto, 'A seat belt fastened across a vehicle seat.', 'https://www.pexels.com/photo/car-seat-belt-in-black-and-white-12959476/'],
+  ['06', 'Taxi Professionalism', 'Welcome passengers, communicate clearly and provide dependable taxi service.', taxiServicePhoto, 'A taxi driver leaning out of a yellow cab on a city street.', 'https://www.pexels.com/photo/man-in-black-and-white-striped-shirt-sitting-inside-yellow-car-5835591/'],
+  ['07', 'Vehicle Inspection', 'Check essential components under the hood and report signs that a vehicle needs service.', vehicleInspectionPhoto, 'A mechanic inspecting a car engine under the open hood.', 'https://www.pexels.com/photo/man-in-black-crew-neck-t-shirt-fixing-a-car-8478259/'],
+  ['08', 'Real-World Preparation', 'Read the road ahead, keep a safe distance and adjust to everyday driving conditions.', realWorldDrivingPhoto, 'A view through a car windshield of a red vehicle ahead on the road.', 'https://www.pexels.com/photo/red-hatchback-2553410/'],
 ];
 
 const journey = [
@@ -76,6 +92,7 @@ const copy = {
     login: 'STAFF LOGIN',
     mobileLogin: 'Staff / Admin Login',
     slides: slides,
+    photoCredit: 'Photo via Pexels',
     modules,
     journey,
     faqs,
@@ -88,16 +105,18 @@ const copy = {
     slides: [
       { ...slides[0], label: 'KIMU TRANSPORT IKEREKANA MAITRISE', title: ['KUVA KU KWIGA', 'GUTWARA IKINYABIZIGA', 'KUGERA KU BUSHOFERI BW\'UMWUGA.'], text: 'Urugendo rwawe rwo kuba umushoferi w\'umwuga rutangirira hano. Wunguka ubumenyi ngiro bwo gutwara, kumenya inzira no kwitegura amahirwe mu rwego rw\'ubwikorezi mu Rwanda.' },
       { ...slides[1], label: 'ABASHOFERI BIZEYE KANDI B\'UMWUGA', title: ['IGA UYOBOWE.', 'TWARA WIZEYE.'], text: 'Wunguka ubumenyi ngiro bwo gutwara ukoresheje inyigisho zisobanutse, imyitozo yibanda ku byo ukeneye n\'ubuyobozi bw\'abanyamwuga.' },
+      { ...slides[2], label: 'MENYA ABANTU BARI INYUMA YA MAITRISE', title: ['IKIGANIRO', 'KU MIHANDA ITEKANYE.'], text: 'Menya uhagarariye KIMU Transport uri mu kiganiro n\'itangazamakuru, umenye n\'uko dutegura abashoferi b\'umwuga bitwararika.' },
     ],
+    photoCredit: 'Ifoto: Pexels',
     modules: [
-      ['01', 'Gutwara ikinyabiziga mu buryo ngiro', 'Kumenya ikinyabiziga, kuyobora, kwihutisha, gufata feri no gutwara witonze.', ...modules[0].slice(3)],
-      ['02', 'Google Maps na GPS', 'Gushaka aho ujya, gusobanukirwa inzira, kohereza aho uri no kuyobora abakiriya.', ...modules[1].slice(3)],
-      ['03', 'Kugendera mu muhanda', 'Ibyapa, imirongo, amategeko y\'umuhanda, amasangano, kuguma mu murongo no kugendera mu mutekano.', ...modules[2].slice(3)],
-      ['04', 'Guhagarika ikinyabiziga kinyamwuga', 'Guhagarika mu mutekano, gusubira inyuma, guhagarika iruhande rw\'umuhanda no kugihagarika neza.', ...modules[3].slice(3)],
-      ['05', 'Umutekano wo mu muhanda', 'Kumenya ibyateza impanuka, kwirinda ibyago, gusiga intera ihagije no gutwara witonze.', ...modules[4].slice(3)],
-      ['06', 'Kinyamwuga mu gutwara tagisi', 'Kwita ku bakiriya, kuvugana neza, kubahiriza igihe no gutanga serivisi nziza.', ...modules[5].slice(3)],
-      ['07', 'Kugenzura ikinyabiziga', 'Kugenzura ibanze, isuku, kwita ku mikorere no kumenyesha ibibazo.', ...modules[6].slice(3)],
-      ['08', 'Kwitegura akazi nyakuri', 'Kunguka icyizere n\'imyitwarire ikenewe mu kazi k\'ubwikorezi kinyamwuga.', ...modules[7].slice(3)],
+      ['01', 'Gutwara ikinyabiziga mu buryo ngiro', 'Kwiga kuyobora, gufata feri no kugenzura ikinyabiziga umwarimu ari kumwe n\'umunyeshuri.', modules[0][3], 'Umwarimu afasha umunyeshuri gufata neza ipine y\'ikinyabiziga.', modules[0][5]],
+      ['02', 'Google Maps na GPS', 'Gusoma GPS, gutegura inzira no gukomeza kwitwararika umuhanda.', modules[1][3], 'Ikarita ya GPS iri kuri ecran yo mu modoka.', modules[1][5]],
+      ['03', 'Kugendera mu muhanda', 'Kumenya ibyapa by\'umuvuduko n\'iby\'abanyamaguru no kubahiriza amategeko y\'umuhanda.', modules[2][3], 'Icyapa cy\'umuvuduko wa 30 km/h n\'icyapa cy\'abanyamaguru.', modules[2][5]],
+      ['04', 'Guhagarika ikinyabiziga kinyamwuga', 'Gukoresha indorerwamo na kamera yo gusubira inyuma kugira ngo uhagarike neza.', modules[3][3], 'Ecran ya kamera ifasha umushoferi gusubiza ikinyabiziga inyuma.', modules[3][5]],
+      ['05', 'Umutekano wo mu muhanda', 'Kwambara umukandara neza, gusiga intera ihagije no kwirinda ibyago mbere y\'urugendo.', modules[4][3], 'Umukandara w\'umutekano ufungiye ku ntebe y\'ikinyabiziga.', modules[4][5]],
+      ['06', 'Kinyamwuga mu gutwara tagisi', 'Kwakira abagenzi neza, kuvugana na bo no gutanga serivisi nziza ya tagisi.', modules[5][3], 'Umushoferi uri ku idirishya rya tagisi y\'umuhondo mu mujyi.', modules[5][5]],
+      ['07', 'Kugenzura ikinyabiziga', 'Kugenzura ibice by\'ingenzi munsi ya moteri no gutahura ibibazo hakiri kare.', modules[6][3], 'Umukanishi agenzura moteri y\'imodoka ifunguye imbere.', modules[6][5]],
+      ['08', 'Kwitegura akazi nyakuri', 'Gusoma ibibera mu muhanda, kugumana intera no gutwara witonze mu mihanda isanzwe.', modules[7][3], 'Urebye mu kirahure cy\'imbere cy\'imodoka, ubona indi modoka imbere mu muhanda.', modules[7][5]],
     ],
     journey: [['01', 'Kwiyandikisha', 'Iyandikishe muri gahunda y\'amahugurwa ya MAITRISE.'], ['02', 'Kwiga', 'Sobanukirwa amahame yo gutwara, umutekano wo mu muhanda n\'imyitwarire y\'akazi.'], ['03', 'Gukora imyitozo', 'Kunguka ubumenyi bwo gutwara, guhagarika ikinyabiziga no kugendera mu muhanda.'], ['04', 'Kumenya inzira', 'Iga gukoresha Google Maps, GPS no kohereza aho uherereye.'], ['05', 'Kwitegura', 'Kunguka icyizere gitegerejwe ku bashoferi b\'umwuga.'], ['06', 'Gushaka amahirwe', 'Menya amahirwe bitewe n\'ibisabwa n\'uko gutoranywa bikorwa.']],
     faqs: [['MAITRISE ni iki?', 'MAITRISE ni gahunda ya KIMU Transport yo guhugura abashoferi b\'umwuga, yibanda ku bumenyi ngiro, kumenya inzira, umutekano wo mu muhanda n\'imyitwarire y\'akazi.'], ['Ni nde ushobora kwitabira?', 'Ibisabwa byemezwa na KIMU Transport mu gihe cyo gusaba no gutoranya abazitabira.'], ['Ese nziga gukoresha Google Maps?', 'Yego. Amahugurwa akubiyemo Google Maps, GPS, gushaka aho ujya, gutegura inzira no kohereza aho uherereye.'], ['Ese mutanga amasomo yo gutwara ikinyabiziga mu buryo ngiro?', 'Imyitozo yo gutwara ni ingenzi muri MAITRISE, bitewe n\'uko gahunda ihagaze n\'ibisabwa mu mahugurwa.'], ['Abasoje amahugurwa babona akazi?', 'MAITRISE igamije gutegura abahugurwa ku mahirwe mu rwego rw\'ubwikorezi. Amahirwe ashingira ku bisabwa, gutoranywa n\'amabwiriza ya sosiyete.'], ['Nakora nte ngo niyandikishe?', 'Koresha urupapuro rwo kwiyandikisha rukurikira cyangwa uhamagare KIMU Transport ukoresheje amakuru ari ku mpera y\'urubuga.']],
@@ -381,11 +400,11 @@ export default function Home() {
             <h2>THE SKILLS THAT MAKE A <span>PROFESSIONAL DRIVER.</span></h2>
           </div>
           <div className="maitrize-module-grid">
-            {t.modules.map(([number, title, text, image, photographer], index) => (
+            {t.modules.map(([number, title, text, image, imageAlt, sourceUrl], index) => (
               <article className={`maitrize-module maitrize-module--${index + 1}`} key={title}>
                 <div className="maitrize-module__photo">
-                  <img src={image} alt="" loading="lazy" />
-                  <span>{photographer}</span>
+                  <img src={image} alt={imageAlt} loading="lazy" />
+                  <a href={sourceUrl} target="_blank" rel="noreferrer">{t.photoCredit}</a>
                 </div>
                 <span className="maitrize-module__number">{number}</span>
                 <h3>{title}</h3>
@@ -502,21 +521,21 @@ export default function Home() {
           </div>
           <div className="maitrize-gallery__grid">
             {[
-              ['Training and guidance', eventAudiencePhoto],
-              ['KIMU Transport leadership', leadershipConversationPhoto],
-              ['Graduate recognition', graduateAwardPhoto],
-              ['Celebrating achievement', graduatePortraitPhoto],
-              ['Professional training milestone', graduateRecognitionPhoto],
-              ['MAITRISE graduates', graduateCohortPhoto],
-              ['Road-safety presentation', roadSafetyPresentationPhoto],
-              ['Training cohort', trainingCohortPhoto],
-              ['KIMU in the community', companyInterviewPhoto],
-              ['KIMU Transport leadership', companyLeadershipPhoto],
-              ['Graduate achievement', graduateMilestonePhoto],
-              ['Celebrating our graduates', graduationGroupPhoto],
-            ].map(([title, image], index) => (
+              ['At a KIMU event', eventAudiencePhoto, 'A KIMU Transport representative speaking to attendees at an event.'],
+              ['Leadership in conversation', leadershipConversationPhoto, 'Two KIMU Transport representatives talk together at an event.'],
+              ['Certificate presentation', graduateAwardPhoto, 'A trainee receives a certificate from KIMU representatives at a ceremony.'],
+              ['Graduate recognition', graduatePortraitPhoto, 'A graduate in ceremonial regalia holds a certificate between two KIMU representatives.'],
+              ['Recognizing our graduates', graduateRecognitionPhoto, 'Graduates stand with KIMU and Rwanda National Police representatives.'],
+              ['The MAITRISE cohort', graduateCohortPhoto, 'MAITRISE graduates pose with KIMU representatives and a police officer.'],
+              ['Road-safety talk', roadSafetyPresentationPhoto, 'A Rwanda National Police officer speaks to an audience at an event.'],
+              ['Graduation day', trainingCohortPhoto, 'Graduates and partners pose together at the KIMU ceremony.'],
+              ['In the media', companyInterviewPhoto, 'A KIMU Transport representative answers questions during a media interview.'],
+              ['An event discussion', companyLeadershipPhoto, 'A KIMU Transport representative takes part in an event discussion.'],
+              ['A training milestone', graduateMilestonePhoto, 'A graduate receives a professional driver training certificate.'],
+              ['Celebrating together', graduationGroupPhoto, 'KIMU team members, graduates and guests gather for a group photo.'],
+            ].map(([title, image, imageAlt], index) => (
               <figure key={`${title}-${index}`} className={`maitrize-gallery__item maitrize-gallery__item--${index + 1}`}>
-                <img src={image} alt={title} loading="lazy" />
+                <img src={image} alt={imageAlt} loading="lazy" />
                 <figcaption><strong>{title}</strong><span>KIMU Transport</span></figcaption>
               </figure>
             ))}
