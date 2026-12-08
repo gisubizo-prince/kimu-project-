@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { contactApi, testimonialApi, taxiDriverApi } from '../../services/api';
 import kimuLogo from '../../assets/kimu-digital-logo.png';
-import instructorLearnerPhoto from '../../assets/hero-photos/black-woman-driver.jpg';
-import drivingLessonPhoto from '../../assets/hero-photos/adult-driving-lesson.jpg';
-import confidentDriverPhoto from '../../assets/hero-photos/smiling-driver-ethiopia.jpg';
-import practicePhoto from '../../assets/hero-photos/black-woman-practice.jpg';
-import blackMaleDriverPhoto from '../../assets/hero-photos/black-man-driver.jpg';
-import gpsPhoto from '../../assets/hero-photos/gps-navigation.jpg';
+import eventAudiencePhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.26 (1).jpeg';
+import leadershipConversationPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.26.jpeg';
+import graduateAwardPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.28 (2).jpeg';
+import graduatePortraitPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.29 (1).jpeg';
+import graduateRecognitionPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.29 (2).jpeg';
+import graduateCohortPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.31 (2).jpeg';
+import roadSafetyPresentationPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.31.jpeg';
+import trainingCohortPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.32 (1).jpeg';
+import companyInterviewPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.32.jpeg';
+import companyLeadershipPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.35 (1).jpeg';
+import graduateMilestonePhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.35 (2).jpeg';
+import graduationGroupPhoto from '../../assets/images/WhatsApp Image 2026-12-06 at 07.58.36 (2).jpeg';
 import kimuMaitriseTransformation from '../../assets/hero-photos/kimu-maitrise-transformation.jpg';
 import './Home.css?hero-premium';
 import './HomeHeroPremium.css';
@@ -22,31 +28,27 @@ const slides = [
     image: kimuMaitriseTransformation,
     width: 1203,
     height: 802,
-    credit: 'KIMU Transport',
-    source: '',
   },
   {
-    label: 'CONFIDENT, PROFESSIONAL DRIVERS',
-    title: ['LEARN WITH GUIDANCE.', 'DRIVE WITH CONFIDENCE.'],
-    text: 'Build practical driving skills with clear instruction, focused practice and professional guidance.',
-    image: blackMaleDriverPhoto,
+    label: 'MAITRISE GRADUATES & PROFESSIONAL TRAINING',
+    title: ['BUILD YOUR SKILLS.', 'CELEBRATE PROGRESS.'],
+    text: "Learn with practical guidance, build confidence, and prepare for professional opportunities in Rwanda's transport industry.",
+    image: graduateCohortPhoto,
     width: 1600,
-    height: 1067,
-    credit: 'KIMU Transport',
-    source: '',
+    height: 1066,
   },
 ];
 const navTargets = ['home', 'about', 'maitrize', 'programme', 'drivers', 'testimonials', 'contact'];
 
 const modules = [
-  ['01', 'Practical Driving', 'Vehicle handling, steering, acceleration, braking and responsible driving.', practicePhoto, 'Gustavo Fring'],
-  ['02', 'Google Maps & GPS', 'Search destinations, understand routes, share locations and navigate customers.', gpsPhoto, 'Dustin Konrad'],
-  ['03', 'Road Circulation', 'Road signs, markings, traffic rules, junctions, lane discipline and safe circulation.', blackMaleDriverPhoto, 'cottonbro studio'],
-  ['04', 'Professional Parking', 'Safe parking, reverse parking, parallel parking and accurate positioning.', drivingLessonPhoto, 'Gustavo Fring'],
-  ['05', 'Road Safety', 'Hazard awareness, defensive habits, safe distances and responsible driving.', blackMaleDriverPhoto, 'cottonbro studio'],
-  ['06', 'Taxi Professionalism', 'Customer care, communication, punctuality and responsible service.', confidentDriverPhoto, 'Abiy Fikru'],
-  ['07', 'Vehicle Inspection', 'Basic checks, cleanliness, maintenance awareness and reporting problems.', blackMaleDriverPhoto, 'cottonbro studio'],
-  ['08', 'Real-World Preparation', 'Build the confidence and habits expected in professional transport work.', confidentDriverPhoto, 'Abiy Fikru'],
+  ['01', 'Practical Driving', 'Vehicle handling, steering, acceleration, braking and responsible driving.', eventAudiencePhoto, 'KIMU Transport'],
+  ['02', 'Google Maps & GPS', 'Search destinations, understand routes, share locations and navigate customers.', companyInterviewPhoto, 'KIMU Transport'],
+  ['03', 'Road Circulation', 'Road signs, markings, traffic rules, junctions, lane discipline and safe circulation.', roadSafetyPresentationPhoto, 'KIMU Transport'],
+  ['04', 'Professional Parking', 'Safe parking, reverse parking, parallel parking and accurate positioning.', graduateCohortPhoto, 'KIMU Transport'],
+  ['05', 'Road Safety', 'Hazard awareness, defensive habits, safe distances and responsible driving.', roadSafetyPresentationPhoto, 'KIMU Transport'],
+  ['06', 'Taxi Professionalism', 'Customer care, communication, punctuality and responsible service.', leadershipConversationPhoto, 'KIMU Transport'],
+  ['07', 'Vehicle Inspection', 'Basic checks, cleanliness, maintenance awareness and reporting problems.', companyLeadershipPhoto, 'KIMU Transport'],
+  ['08', 'Real-World Preparation', 'Build the confidence and habits expected in professional transport work.', graduateMilestonePhoto, 'KIMU Transport'],
 ];
 
 const journey = [
@@ -357,17 +359,13 @@ export default function Home() {
           ))}
           <span className="maitrize-hero__slide-count"><strong>0{slide + 1}</strong> / 0{slides.length}</span>
         </div>
-        {current.source && <a className="maitrize-hero__photo-credit" href={current.source} target="_blank" rel="noreferrer">
-          Illustrative stock photo · Photo by {current.credit} on Pexels
-        </a>}
       </section>
 
       <main>
         <section id="about" className="maitrize-intro maitrize-section">
           <div className="maitrize-intro__visual">
-            <img src={drivingLessonPhoto} alt="Black learner discussing driving practice with an instructor" loading="lazy" />
+            <img src={leadershipConversationPhoto} alt="KIMU Transport leaders speaking together at an event" loading="lazy" />
             <div className="maitrize-intro__stamp">MAI<br /><strong>TRIZE</strong></div>
-            <a className="maitrize-image-credit" href="https://www.pexels.com/photo/man-in-white-hoodie-sitting-inside-car-with-a-woman-6817037/" target="_blank" rel="noreferrer">Illustrative photo · Gustavo Fring / Pexels</a>
           </div>
           <div className="maitrize-intro__copy">
             <p className="maitrize-eyebrow">WELCOME TO KIMU TRANSPORT</p>
@@ -387,7 +385,7 @@ export default function Home() {
               <article className={`maitrize-module maitrize-module--${index + 1}`} key={title}>
                 <div className="maitrize-module__photo">
                   <img src={image} alt="" loading="lazy" />
-                  <span>{photographer} / Pexels</span>
+                  <span>{photographer}</span>
                 </div>
                 <span className="maitrize-module__number">{number}</span>
                 <h3>{title}</h3>
@@ -399,8 +397,7 @@ export default function Home() {
 
         <section id="why-kimu" className="maitrize-why">
           <div className="maitrize-why__visual">
-            <img src={blackMaleDriverPhoto} alt="Black professional driver behind the wheel" loading="lazy" />
-            <a className="maitrize-image-credit" href="https://www.pexels.com/photo/man-in-white-dress-shirt-driving-car-4606336/" target="_blank" rel="noreferrer">Illustrative photo · cottonbro studio / Pexels</a>
+            <img src={roadSafetyPresentationPhoto} alt="A road-safety presentation at a KIMU Transport event" loading="lazy" />
           </div>
           <div className="maitrize-why__copy">
             <p className="maitrize-eyebrow maitrize-eyebrow--light">WHY CHOOSE KIMU</p>
@@ -421,7 +418,7 @@ export default function Home() {
             {drivers.length > 1 && <div className="maitrize-drivers__controls" aria-label="Driver carousel controls"><button type="button" onClick={() => scrollDrivers(-1)} disabled={!driverScroll.canScrollBack} aria-label="Show previous drivers">&#8592;</button><button type="button" onClick={() => scrollDrivers(1)} disabled={!driverScroll.canScrollForward} aria-label="Show more drivers">&#8594;</button></div>}
           </div>
           {drivers.length ? <div className="maitrize-driver-viewport" ref={driverViewport} role="region" aria-roledescription="carousel" aria-label="KIMU taxi drivers" tabIndex="0"><div className="maitrize-driver-track">{drivers.map((driver, index) => <button className="maitrize-driver-card" type="button" key={driver._id} onClick={() => navigate(`/taxi-drivers/${driver._id}`)} aria-label={`View ${driver.fullName}'s driver and vehicle profile`}>
-            <span className="maitrize-driver-card__photos"><img className="maitrize-driver-card__portrait" src={driver.profileImage} alt={`${driver.fullName}`} loading="lazy"/><img className="maitrize-driver-card__car" src={driver.carImages?.[0] || drivingLessonPhoto} alt={driver.carImages?.length ? `${driver.fullName}'s car` : 'KIMU vehicle'} loading="lazy"/><span className="maitrize-driver-card__index">{String(index + 1).padStart(2, '0')}</span></span>
+            <span className="maitrize-driver-card__photos"><img className="maitrize-driver-card__portrait" src={driver.profileImage} alt={`${driver.fullName}`} loading="lazy"/>{driver.carImages?.[0] ? <img className="maitrize-driver-card__car" src={driver.carImages[0]} alt={`${driver.fullName}'s car`} loading="lazy"/> : <span className="maitrize-driver-card__car maitrize-driver-card__car--empty" aria-label="Vehicle photo unavailable">Vehicle photo unavailable</span>}<span className="maitrize-driver-card__index">{String(index + 1).padStart(2, '0')}</span></span>
             <span className="maitrize-driver-card__details"><span className="maitrize-driver-card__location"><i/> {driver.location || 'Kigali, Rwanda'}</span><strong>{driver.fullName}</strong><span className="maitrize-driver-card__vehicle">{driver.car?.make} {driver.car?.model}{driver.car?.year ? ` · ${driver.car.year}` : ''}</span><span className="maitrize-driver-card__cta">VIEW DRIVER <b>&#8599;</b></span></span>
           </button>)}</div></div> : <div className="maitrize-drivers__empty"><span>✳</span><strong>Our Kigali drivers are getting ready.</strong><p>Meet the KIMU team here soon.</p></div>}
         </section>
@@ -451,8 +448,7 @@ export default function Home() {
             <button className="maitrize-button maitrize-button--white" onClick={() => scrollToSection('contact')}>JOIN MAITRISE TODAY</button>
           </div>
           <div className="maitrize-careers__visual">
-            <img src={confidentDriverPhoto} alt="Black woman smiling behind the wheel" loading="lazy" />
-            <a className="maitrize-image-credit" href="https://www.pexels.com/photo/young-woman-driving-a-car-and-smiling-17164787/" target="_blank" rel="noreferrer">Illustrative photo · Abiy Fikru / Pexels</a>
+            <img src={graduationGroupPhoto} alt="MAITRISE graduates celebrating together" loading="lazy" />
           </div>
         </section>
 
@@ -506,14 +502,22 @@ export default function Home() {
           </div>
           <div className="maitrize-gallery__grid">
             {[
-              ['Learning behind the wheel', instructorLearnerPhoto, 'Gustavo Fring', 'https://www.pexels.com/photo/smiling-woman-at-steering-wheel-in-car-6817008/'],
-              ['GPS & navigation', gpsPhoto, 'Dustin Konrad', 'https://www.pexels.com/photo/close-up-of-a-smartphone-displaying-driving-directions-15548360/'],
-              ['Driving practice', drivingLessonPhoto, 'Gustavo Fring', 'https://www.pexels.com/photo/man-in-white-hoodie-sitting-inside-car-with-a-woman-6817037/'],
-              ['Professional drivers', confidentDriverPhoto, 'Abiy Fikru', 'https://www.pexels.com/photo/young-woman-driving-a-car-and-smiling-17164787/'],
-            ].map(([title, image, photographer, source], index) => (
-              <figure key={title} className={`maitrize-gallery__item maitrize-gallery__item--${index + 1}`}>
+              ['Training and guidance', eventAudiencePhoto],
+              ['KIMU Transport leadership', leadershipConversationPhoto],
+              ['Graduate recognition', graduateAwardPhoto],
+              ['Celebrating achievement', graduatePortraitPhoto],
+              ['Professional training milestone', graduateRecognitionPhoto],
+              ['MAITRISE graduates', graduateCohortPhoto],
+              ['Road-safety presentation', roadSafetyPresentationPhoto],
+              ['Training cohort', trainingCohortPhoto],
+              ['KIMU in the community', companyInterviewPhoto],
+              ['KIMU Transport leadership', companyLeadershipPhoto],
+              ['Graduate achievement', graduateMilestonePhoto],
+              ['Celebrating our graduates', graduationGroupPhoto],
+            ].map(([title, image], index) => (
+              <figure key={`${title}-${index}`} className={`maitrize-gallery__item maitrize-gallery__item--${index + 1}`}>
                 <img src={image} alt={title} loading="lazy" />
-                <figcaption><strong>{title}</strong><a href={source} target="_blank" rel="noreferrer">Illustrative photo · {photographer} / Pexels</a></figcaption>
+                <figcaption><strong>{title}</strong><span>KIMU Transport</span></figcaption>
               </figure>
             ))}
           </div>

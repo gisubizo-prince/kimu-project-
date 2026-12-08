@@ -9,7 +9,7 @@ const PAGE_TITLES = {
   '/certverify': 'Certverify',
   '/students': 'Students',
   '/employees': 'Students',
-  '/attendance': 'Attendance',
+  '/attendance': 'Abitabiriye',
   '/visitors': 'Visitor Management',
   '/reports': 'Daily Reports',
   '/maitrise-report': 'MAITRISE REPORT',

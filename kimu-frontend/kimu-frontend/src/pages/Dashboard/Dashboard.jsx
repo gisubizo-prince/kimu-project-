@@ -62,9 +62,9 @@ export default function Dashboard() {
         <section className="kimu-panel kimu-dashboard__activity">
           <div className="kimu-dashboard__panel-head"><div><p className="kimu-eyebrow">LIVE OVERVIEW</p><h3>Today&apos;s activity</h3></div><span className="kimu-dashboard__live"><i /> LIVE</span></div>
           <div className="kimu-dashboard__activity-list">
-            <ActivityRow icon={<AttendanceIcon />} title="Attendance sessions recorded" detail="All lessons and shifts today" value={summary ? data.sessionsToday : '—'} to="/attendance" />
+            <ActivityRow icon={<AttendanceIcon />} title="Abitabiriye sessions recorded" detail="All lessons and shifts today" value={summary ? data.sessionsToday : '—'} to="/attendance" />
             <ActivityRow icon={<StudentsIcon />} title="Students attended" detail={`${summary ? data.trainingStudents : '—'} students currently in training`} value={summary ? data.studentsAttendedToday : '—'} to="/attendance" />
-            <ActivityRow icon={<ReportIcon />} title="Sessions this week" detail="Attendance records over the last seven days" value={summary ? data.sessionsLast7Days : '—'} to="/reports" />
+            <ActivityRow icon={<ReportIcon />} title="Sessions this week" detail="Abitabiriye records over the last seven days" value={summary ? data.sessionsLast7Days : '—'} to="/reports" />
           </div>
         </section>
       </div>

@@ -44,7 +44,7 @@ export default function Reports() {
     setError('');
     try {
       const document = await buildAttendancePdf(attendance, date);
-      await api.post('/reports/email', { fileName: `metrize-attendance-${date}.pdf`, pdfBase64: document.output('datauristring'), reportType: 'daily attendance', period: date });
+      await api.post('/reports/email', { fileName: `metrize-attendance-${date}.pdf`, pdfBase64: document.output('datauristring'), reportType: 'daily Abitabiriye', period: date });
       setEmailSuccess('Report emailed successfully.');
     } catch (requestError) {
       setError(requestError.message || 'Unable to email report.');
@@ -54,13 +54,13 @@ export default function Reports() {
   }
 
   return <div className="kimu-operations kimu-daily-report">
-    <div className="kimu-operations__heading"><div><p className="kimu-eyebrow">METRIZE TRAINING</p><h2>Daily attendance report</h2><p>Review and export real student attendance for a selected day.</p></div></div>
+    <div className="kimu-operations__heading"><div><p className="kimu-eyebrow">METRIZE TRAINING</p><h2>Daily Abitabiriye report</h2><p>Review and export real student Abitabiriye for a selected day.</p></div></div>
     {error && <p className="kimu-resource__error" role="alert">{error}</p>}
     {emailSuccess && <p className="kimu-resource__success" role="status">{emailSuccess}</p>}
     <section className="kimu-panel kimu-report-section">
-      <div className="kimu-report-section__header"><div><p className="kimu-eyebrow">ATTENDANCE REGISTER</p><h3>Training attendance</h3><span>{attendance.length} records for {formatCatDate(date)}</span></div><div className="kimu-report-section__actions"><button className="kimu-btn kimu-btn--primary" onClick={buildPdf} disabled={loading || attendance.length === 0}>Download PDF</button><button className="kimu-btn kimu-btn--secondary" onClick={emailReport} disabled={loading || attendance.length === 0 || emailSending}>{emailSending ? 'Emailing...' : 'Email report'}</button></div></div>
-      <div className="kimu-list-toolbar"><label className="kimu-date-filter">Attendance date<input type="date" lang="en-GB" value={date} onChange={(event) => setDate(event.target.value)} /></label></div>
-      {loading ? <p className="kimu-panel__placeholder">Loading attendance...</p> : attendance.length === 0 ? <p className="kimu-report-empty" role="status">No attendance records for this date. Choose another date to view or download a report.</p> : <div className="kimu-resource__table-wrap"><table><thead><tr><th>NO.</th><th>NAME</th><th>TEL</th><th>SHIFT</th><th>LESSON</th></tr></thead><tbody>{attendance.map((record, index) => <tr key={record._id}><td>{index + 1}</td><td className="kimu-name-cell">{record.studentName}</td><td>{record.telephone || '-'}</td><td>{formatTimeRange(record.shift)}</td><td>{record.lesson}</td></tr>)}</tbody></table></div>}
+      <div className="kimu-report-section__header"><div><p className="kimu-eyebrow">ABITABIRIYE REGISTER</p><h3>Training Abitabiriye</h3><span>{attendance.length} records for {formatCatDate(date)}</span></div><div className="kimu-report-section__actions"><button className="kimu-btn kimu-btn--primary" onClick={buildPdf} disabled={loading || attendance.length === 0}>Download PDF</button><button className="kimu-btn kimu-btn--secondary" onClick={emailReport} disabled={loading || attendance.length === 0 || emailSending}>{emailSending ? 'Emailing...' : 'Email report'}</button></div></div>
+      <div className="kimu-list-toolbar"><label className="kimu-date-filter">Abitabiriye date<input type="date" lang="en-GB" value={date} onChange={(event) => setDate(event.target.value)} /></label></div>
+      {loading ? <p className="kimu-panel__placeholder">Loading Abitabiriye...</p> : attendance.length === 0 ? <p className="kimu-report-empty" role="status">No Abitabiriye records for this date. Choose another date to view or download a report.</p> : <div className="kimu-resource__table-wrap"><table><thead><tr><th>NO.</th><th>NAME</th><th>TEL</th><th>SHIFT</th><th>LESSON</th></tr></thead><tbody>{attendance.map((record, index) => <tr key={record._id}><td>{index + 1}</td><td className="kimu-name-cell">{record.studentName}</td><td>{record.telephone || '-'}</td><td>{formatTimeRange(record.shift)}</td><td>{record.lesson}</td></tr>)}</tbody></table></div>}
     </section>
   </div>;
 }

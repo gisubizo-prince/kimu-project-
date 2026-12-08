@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: GridIcon },
   { to: '/students', label: 'Abashoferi', icon: UsersIcon },
   { to: '/trained-drivers', label: 'Abashoferi bahuguwe', icon: SteeringIcon, roles: ['super_admin', 'admin', 'hr_staff', 'manager'] },
-  { to: '/attendance', label: 'Attendance', icon: ClockIcon },
+  { to: '/attendance', label: 'Abitabiriye', icon: ClockIcon },
   { to: '/reports', label: 'Daily Reports', icon: ChartIcon },
   { to: '/maitrise-report', label: 'MAITRISE REPORT', icon: ReportIcon },
   { to: '/admin-report', label: 'Admin Report', icon: ReportIcon, roles: ['super_admin', 'admin'] },

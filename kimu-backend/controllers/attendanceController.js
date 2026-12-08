@@ -69,7 +69,7 @@ async function record(req, res, next) {
     });
     res.status(201).json({ success: true, data: record });
   } catch (error) {
-    if (error.code === 11000) return res.status(409).json({ success: false, message: 'Attendance already recorded for this student on this date.' });
+    if (error.code === 11000) return res.status(409).json({ success: false, message: 'Abitabiriye already recorded for this student on this date.' });
     next(error);
   }
 }
@@ -77,7 +77,7 @@ async function record(req, res, next) {
 async function update(req, res, next) {
   try {
     const record = await Attendance.findOne({ _id: req.params.id, studentId: { $exists: true } });
-    if (!record) return res.status(404).json({ success: false, message: 'Attendance record not found.' });
+    if (!record) return res.status(404).json({ success: false, message: 'Abitabiriye record not found.' });
     const studentId = req.body.studentId || record.studentId;
     const student = await Student.findById(studentId).lean();
     if (!student) return res.status(404).json({ success: false, message: 'Student not found.' });
@@ -86,13 +86,13 @@ async function update(req, res, next) {
     const day = req.body.date ? parseDateKey(req.body.date) : record.date;
     if (!SHIFTS.includes(shift)) return res.status(400).json({ success: false, message: 'Select a valid shift.' });
     if (!LESSONS.includes(lesson)) return res.status(400).json({ success: false, message: 'Select a valid lesson.' });
-    if (!day) return res.status(400).json({ success: false, message: 'Invalid attendance date.' });
+    if (!day) return res.status(400).json({ success: false, message: 'Invalid Abitabiriye date.' });
     const duplicate = await Attendance.findOne({
       date: day,
       $or: [{ studentId: student._id }, { studentName: student.fullName }],
       _id: { $ne: record._id },
     }).collation({ locale: 'en', strength: 2 });
-    if (duplicate) return res.status(409).json({ success: false, message: `Attendance already recorded for ${student.fullName} on this date.` });
+    if (duplicate) return res.status(409).json({ success: false, message: `Abitabiriye already recorded for ${student.fullName} on this date.` });
     Object.assign(record, {
       studentId: student._id,
       studentName: student.fullName,
@@ -106,7 +106,7 @@ async function update(req, res, next) {
     await record.save();
     res.json({ success: true, data: record });
   } catch (error) {
-    if (error.code === 11000) return res.status(409).json({ success: false, message: 'Attendance already recorded for this student on this date.' });
+    if (error.code === 11000) return res.status(409).json({ success: false, message: 'Abitabiriye already recorded for this student on this date.' });
     next(error);
   }
 }
@@ -117,8 +117,8 @@ async function remove(req, res, next) {
       _id: req.params.id,
       studentId: { $exists: true },
     });
-    if (!record) return res.status(404).json({ success: false, message: 'Attendance record not found.' });
-    res.json({ success: true, message: 'Attendance record deleted.' });
+    if (!record) return res.status(404).json({ success: false, message: 'Abitabiriye record not found.' });
+    res.json({ success: true, message: 'Abitabiriye record deleted.' });
   } catch (error) {
     next(error);
   }
