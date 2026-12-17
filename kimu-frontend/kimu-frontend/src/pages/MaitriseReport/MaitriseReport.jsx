@@ -216,7 +216,6 @@ export default function MaitriseReport() {
       'Igihe cyo gutangira': formatTimeValue(car.start_time),
       'Igihe cyo kurangiza': formatTimeValue(car.end_time),
       'Amasaha yakoreshejwe': Number(car.hours_worked).toFixed(2),
-      'Imikoreshereze': car.status === 'Not used' ? 'Ntiyakoreshejwe' : 'Yarakoreshejwe',
     }));
     const bytes = await createMaitriseWorkbook(summary, vehicles);
     downloadBlob(bytes, `raporo-maitrise-${report.date}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -317,7 +316,7 @@ function VehicleStep({ car, updateCar, carIndex, totalCars, addCar, removeCar })
       <div className="maitrise-report__vehicle-calculation"><span>KM used so far: <strong>{Math.max(kmUsed, 0)}</strong></span><span>Hours so far: <strong>{hours.toFixed(2)}</strong></span></div>
       {unusual && <label className="maitrise-report__unusual"><input type="checkbox" checked={car.confirm_unusual} onChange={(event) => updateCar('confirm_unusual', event.target.checked)} /><span>Is this correct? I verified the mileage or class duration.</span></label>}
     </>}
-    {car.status === 'Not used' && <p className="maitrise-report__note-preview">This vehicle will appear as NOT USED and will not be included in totals.</p>}
+    {car.status === 'Not used' && <p className="maitrise-report__note-preview">This vehicle will not appear in the final report or be included in totals.</p>}
     <div className="maitrise-report__vehicle-actions" style={{ marginTop: 20, display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
       {totalCars > 1 && <button type="button" className="kimu-btn kimu-btn--secondary" onClick={removeCar} disabled={carIndex === 0 && totalCars === 1}>Remove this vehicle</button>}
       <button type="button" className="kimu-btn kimu-btn--primary" onClick={addCar}>Add another vehicle</button>
@@ -327,11 +326,12 @@ function VehicleStep({ car, updateCar, carIndex, totalCars, addCar, removeCar })
 
 function ReviewSummary({ data, onEdit }) {
   const vehiclesWithProblems = data.cars.filter((car) => car.problem_details);
+  const usedCars = data.cars.filter((car) => car.status === 'Used');
 
   return <div className="maitrise-report__review">
     <section><div className="maitrise-report__review-heading"><h3>Class details</h3><button onClick={() => onEdit(0)}>Edit</button></div><p>Date: {formatCatDate(data.date)} · Class/group: {data.class_group}</p></section>
     <section><div className="maitrise-report__review-heading"><h3>Student Abitabiriye</h3><button onClick={() => onEdit(1)}>Edit</button></div><p>Attended {data.students.attended} · Missed {data.students.missed} · Total registered {data.students.total_registered} · Abashoferi bashya {data.new_students_attended}</p></section>
-    <section><div className="maitrise-report__review-heading"><h3>Vehicle utilization</h3><button onClick={() => onEdit(2, 0)}>Edit</button></div><div className="maitrise-report__table-wrap"><table><thead><tr><th>Imodoca</th><th>Teacher</th><th>KM start</th><th>KM end</th><th>KM used</th><th>Condition</th><th>Start</th><th>End</th><th>Hours</th></tr></thead><tbody>{data.cars.map((car) => <tr key={car.car}><td>{formatVehicleName(car)}</td>{car.status === 'Not used' ? <td colSpan="8">NOT USED</td> : <><td>{car.teacher}</td><td>{formatKilometers(car.km_start)}</td><td>{formatKilometers(car.km_end)}</td><td>{formatKilometers(car.km_used)}</td><td>{translateCondition(car.condition_start)} / {translateCondition(car.condition_end)}</td><td>{formatTimeValue(car.start_time)}</td><td>{formatTimeValue(car.end_time)}</td><td>{car.hours_worked.toFixed(2)}</td></>}</tr>)}</tbody></table></div></section>
+    <section><div className="maitrise-report__review-heading"><h3>Vehicle utilization</h3><button onClick={() => onEdit(2, 0)}>Edit</button></div><div className="maitrise-report__table-wrap"><table><thead><tr><th>Imodoca</th><th>Teacher</th><th>KM start</th><th>KM end</th><th>KM used</th><th>Condition</th><th>Start</th><th>End</th><th>Hours</th></tr></thead><tbody>{usedCars.map((car) => <tr key={car.car}><td>{formatVehicleName(car)}</td><td>{car.teacher}</td><td>{formatKilometers(car.km_start)}</td><td>{formatKilometers(car.km_end)}</td><td>{formatKilometers(car.km_used)}</td><td>{translateCondition(car.condition_start)} / {translateCondition(car.condition_end)}</td><td>{formatTimeValue(car.start_time)}</td><td>{formatTimeValue(car.end_time)}</td><td>{car.hours_worked.toFixed(2)}</td></tr>)}</tbody></table></div></section>
     {vehiclesWithProblems.length > 0 && <section><div className="maitrise-report__review-heading"><h3>Vehicle condition notes</h3><button onClick={() => onEdit(2, data.cars.findIndex((car) => car.problem_details))}>Edit</button></div>{vehiclesWithProblems.map((car) => <p key={car.car}><strong>{formatVehicleName(car)}:</strong> {car.problem_details}</p>)}</section>}
     {data.ikitonderwa && <section><div className="maitrise-report__review-heading"><h3>Ikitonderwa</h3><button onClick={() => onEdit(3)}>Edit</button></div><p className="maitrise-report__preserve-lines">{data.ikitonderwa}</p></section>}
     <section><div className="maitrise-report__review-heading"><h3>Reported by</h3><button onClick={() => onEdit(4)}>Edit</button></div><p>{data.reported_by}</p></section>
@@ -349,6 +349,7 @@ function GeneratedReport({ report, onNew, onPdf, onJson, onExcel }) {
 }
 
 function ReportDocument({ report }) {
+  const usedCars = report.cars.filter((car) => car.status === 'Used');
   return <article className="maitrise-report__document">
     <section className="maitrise-report__document-page">
       <img className="maitrise-report__document-logo" src={kimuLogo} alt="Kimu Transport logo" />
@@ -365,7 +366,7 @@ function ReportDocument({ report }) {
       <div className="maitrise-report__table-wrap">
         <table className="maitrise-report__vehicle-table">
           <thead><tr><th>No.</th><th>Imodoka</th><th>Umwarimu</th><th>KM gutangira</th><th>KM gusoza</th><th>KM zakozwe</th><th>Imiterere (intangiriro / isoza)</th><th>Amasaha (intangiriro - isoza)</th><th>Igiteranyo</th></tr></thead>
-          <tbody>{report.cars.map((car, index) => <tr key={car.car}><td>{index + 1}</td><td>{formatVehicleName(car)}</td>{car.status === 'Not used' ? <td colSpan="7">Ntiyakoreshejwe</td> : <><td>{car.teacher}</td><td>{formatKilometers(car.km_start)}</td><td>{formatKilometers(car.km_end)}</td><td>{formatKilometers(car.km_used)}</td><td>{translateCondition(car.condition_start)} / {translateCondition(car.condition_end)}</td><td>{formatTimeValue(car.start_time)} - {formatTimeValue(car.end_time)}</td><td>{Number(car.hours_worked).toFixed(2)} h</td></>}</tr>)}</tbody>
+          <tbody>{usedCars.map((car, index) => <tr key={car.car}><td>{index + 1}</td><td>{formatVehicleName(car)}</td><td>{car.teacher}</td><td>{formatKilometers(car.km_start)}</td><td>{formatKilometers(car.km_end)}</td><td>{formatKilometers(car.km_used)}</td><td>{translateCondition(car.condition_start)} / {translateCondition(car.condition_end)}</td><td>{formatTimeValue(car.start_time)} - {formatTimeValue(car.end_time)}</td><td>{Number(car.hours_worked).toFixed(2)} h</td></tr>)}</tbody>
         </table>
       </div>
           {report.ikitonderwa && <section className="maitrise-report__executive-note"><h3>Icyitonderwa</h3><p className="maitrise-report__preserve-lines">{report.ikitonderwa}</p></section>}
@@ -397,7 +398,7 @@ function exportableReport(report) {
     class_group: report.class_group,
     students: report.students,
     new_students_attended: report.new_students_attended ?? 0,
-    cars: report.cars,
+    cars: report.cars.filter((car) => car.status === 'Used'),
     totals: report.totals,
     ikitonderwa: cleanReportNote(report.ikitonderwa),
     reported_by: report.reported_by,
@@ -428,7 +429,6 @@ function kinyarwandaReport(report) {
       igihe_cyo_gutangira: formatTimeValue(car.start_time),
       igihe_cyo_kurangiza: formatTimeValue(car.end_time),
       amasaha_yakoreshejwe: Number(car.hours_worked).toFixed(2),
-      uko_ikinyabiziga_cyakoreshejwe: car.status === 'Not used' ? 'Ntiyakoreshejwe' : 'Cyakoreshejwe',
     })),
     ...(data.ikitonderwa ? { icyitonderwa: data.ikitonderwa } : {}),
     raporo_yateguwe_na: data.reported_by,
@@ -492,16 +492,17 @@ async function buildPdf(sourceReport) {
     headStyles: { fontSize: 8, fillColor: [235, 242, 238], textColor: [0, 0, 0], lineColor: [0, 0, 0], fontStyle: 'bold' },
   });
 
-  const body = report.cars.map((car, index) => [
+  const usedCars = report.cars.filter((car) => car.status === 'Used');
+  const body = usedCars.map((car, index) => [
     index + 1,
     formatVehicleName(car),
-    car.status === 'Used' ? car.teacher : 'Ntiyakoreshejwe',
-    car.status === 'Used' ? formatKilometers(car.km_start) : '-',
-    car.status === 'Used' ? formatKilometers(car.km_end) : '-',
-    car.status === 'Used' ? formatKilometers(car.km_used) : '-',
-    car.status === 'Used' ? `${translateCondition(car.condition_start)} / ${translateCondition(car.condition_end)}` : '-',
-    car.status === 'Used' ? `${formatTimeValue(car.start_time)} - ${formatTimeValue(car.end_time)}` : '-',
-    car.status === 'Used' ? `${Number(car.hours_worked).toFixed(2)} h` : '-',
+    car.teacher,
+    formatKilometers(car.km_start),
+    formatKilometers(car.km_end),
+    formatKilometers(car.km_used),
+    `${translateCondition(car.condition_start)} / ${translateCondition(car.condition_end)}`,
+    `${formatTimeValue(car.start_time)} - ${formatTimeValue(car.end_time)}`,
+    `${Number(car.hours_worked).toFixed(2)} h`,
   ]);
   autoTable(doc, {
     theme: 'grid',
