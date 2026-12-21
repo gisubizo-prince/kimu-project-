@@ -110,7 +110,14 @@ router.get('/', async (req, res, next) => {
     if (req.query.issueFrom && /^\d{4}-\d{2}-\d{2}$/.test(req.query.issueFrom)) filter.issueDate = { ...filter.issueDate, $gte: new Date(`${req.query.issueFrom}T00:00:00.000Z`) };
     if (req.query.issueTo && /^\d{4}-\d{2}-\d{2}$/.test(req.query.issueTo)) filter.issueDate = { ...filter.issueDate, $lte: new Date(`${req.query.issueTo}T23:59:59.999Z`) };
     if (q) filter.$or = [{ certificateId: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }, { studentName: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }, { course: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }];
-    const [items, total] = await Promise.all([Certificate.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit), Certificate.countDocuments(filter)]);
+    const [items, total] = await Promise.all([
+      Certificate.find(filter)
+        .collation({ locale: 'en', strength: 2 })
+        .sort({ studentName: 1, certificateId: 1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+      Certificate.countDocuments(filter),
+    ]);
     res.json({ success: true, data: { items: items.map(view), page, limit, total, totalPages: Math.ceil(total / limit) } });
   } catch (error) { next(error); }
 });

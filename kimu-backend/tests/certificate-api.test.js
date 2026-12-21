@@ -270,6 +270,11 @@ test('certificate API persistence, authorization, validation, lifecycle and audi
     const listed = (await listResponse.json()).data;
     assert.equal(listed.items.length, 1);
     assert.equal(listed.total, 1);
+    const alphabeticResponse = await get(`${root}?page=1&limit=100`);
+    assert.equal(alphabeticResponse.status, 200);
+    const alphabeticNames = (await alphabeticResponse.json()).data.items.map((item) => item.studentName);
+    const expectedNames = [...alphabeticNames].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    assert.deepEqual(alphabeticNames, expectedNames);
     const dateRange = await get(`${root}?issueFrom=2025-02-28&issueTo=2025-02-28`);
     assert.equal((await dateRange.json()).data.total, 1);
     const revoked = await get(`${root}?status=revoked`);
